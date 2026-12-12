@@ -12,7 +12,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 
-let code = store.get("teamCode", "");
+const code = "LBN-Central";
 let admin = store.get("adminCode", "");
 let liked = store.get("liked", {});
 let ideas = [], filter = "All", sort = "new", busy = false;
@@ -28,16 +28,7 @@ async function rpc(fn, args) {
   return t ? JSON.parse(t) : null;
 }
 
-// ---------- gate ----------
-const gate = $("gate");
-function showGate(m) { gate.style.display = "flex"; $("gmsg").textContent = m || ""; $("code").focus(); }
-$("gf").addEventListener("submit", async e => {
-  e.preventDefault();
-  const c = $("code").value.trim(); if (!c) return;
-  $("gmsg").textContent = "Checking…";
-  try { const list = await rpc("get_ideas", { c }); code = c; store.set("teamCode", c); gate.style.display = "none"; setIdeas(list); }
-  catch (err) { $("gmsg").textContent = err.bad ? "That code doesn't work. Check with your manager." : "Can't connect. Check your internet and try again."; }
-});
+function badCode() { $("g").innerHTML = `<div class="empty"><b>The wall is closed</b>Ask your manager to check the site settings.</div>`; }
 
 // ---------- compose ----------
 $("c").innerHTML = CATS.map(c => `<option>${esc(c[0])}</option>`).join("");
@@ -51,7 +42,7 @@ $("f").addEventListener("submit", async e => {
     t.value = ""; $("n").textContent = "0/500"; msg.textContent = "Pinned! Thanks for the idea.";
     load();
   } catch (err) {
-    if (err.bad) { store.del("teamCode"); showGate("The team code changed. Enter the new one."); }
+    if (err.bad) badCode();
     else msg.textContent = "Couldn't post. Check your connection and try again.";
     p.disabled = false;
   }
@@ -91,7 +82,7 @@ async function load() {
   if (!code || busy) return; busy = true;
   try { setIdeas(await rpc("get_ideas", { c: code })); }
   catch (err) {
-    if (err.bad) { store.del("teamCode"); code = ""; showGate("The team code changed. Enter the new one."); }
+    if (err.bad) badCode();
     else if (!ideas.length) $("g").innerHTML = `<div class="empty"><b>Can't reach the wall</b>Check your connection — it will retry by itself.</div>`;
   }
   busy = false;
@@ -139,7 +130,7 @@ mBtn.addEventListener("click", () => {
 });
 
 // ---------- start ----------
-if (!code) { $("g").innerHTML = ""; showGate(); } else load();
+load();
 setInterval(() => { if (!document.hidden) load(); }, 20000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
 })();

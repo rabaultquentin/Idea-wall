@@ -21,28 +21,12 @@ button{cursor:pointer}
 </head>
 <body>
 
-<!-- Gate -->
 <style>
-#gate{position:fixed;inset:0;background:var(--brand);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
-#gate form{background:var(--card);color:var(--ink);border-radius:20px;padding:28px;width:min(420px,100%);display:grid;gap:14px;box-shadow:0 30px 60px rgba(0,0,0,.3)}
-#gate .logo{height:48px;justify-self:start}
-#gate h2{margin:0;font:700 28px/1.1 "Inter Tight",sans-serif}
-#gate label{color:var(--sub);font-size:15px}
 .field{min-height:50px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:17px;background:var(--bg);width:100%}
 .btn{min-height:48px;padding:0 22px;border:0;border-radius:12px;background:var(--acc);color:var(--acc-ink);font-weight:600;transition:transform .1s,filter .15s}
 .btn:hover{filter:brightness(1.05)}.btn:active{transform:scale(.98)}
 .btn:disabled{opacity:.45;cursor:default}
-#gmsg{margin:0;font-size:14px;color:var(--sub);min-height:1.2em}
 </style>
-<div id="gate"><form id="gf">
-  <img class="logo" src="logo.png" alt="" onerror="this.remove()">
-  <h2>Crew idea wall</h2>
-  <label for="code">Enter the team code from your manager</label>
-  <input id="code" class="field" autocomplete="off" autocapitalize="off" spellcheck="false">
-  <button class="btn" type="submit">Open the wall</button>
-  <p id="gmsg" role="status"></p>
-</form></div>
-
 <!-- Hero -->
 <style>
 .hero{background:var(--brand);color:#fff;padding-top:20px;padding-bottom:96px}
@@ -64,13 +48,15 @@ button{cursor:pointer}
 <!-- Composer -->
 <style>
 .compose{margin-top:-64px}
-#f{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 20px 40px rgba(15,61,42,.12);display:grid;gap:12px}
-#t{width:100%;min-height:96px;border:0;background:transparent;font-size:18px;resize:vertical;padding:4px 2px;outline:none}
-#t::placeholder{color:var(--sub)}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
-#c{min-height:44px;border:1px solid var(--line);border-radius:999px;padding:0 14px;background:var(--bg);font-size:15px}
-.count{font-size:13px;color:var(--sub)}
-#f .btn{margin-left:auto}
+#f{position:relative;background:#ffd84a;color:#1d1a0c;border-radius:4px 4px 4px 22px;padding:26px 20px 16px;box-shadow:0 2px 3px rgba(0,0,0,.08),0 22px 40px rgba(0,0,0,.18);display:grid;gap:12px;transform:rotate(-.8deg);max-width:720px}
+#f::before{content:"";position:absolute;top:-12px;left:50%;width:110px;height:26px;margin-left:-55px;background:rgba(255,255,255,.55);box-shadow:0 1px 2px rgba(0,0,0,.08);transform:rotate(2deg)}
+#t{width:100%;min-height:110px;border:0;background:transparent;font-size:19px;line-height:1.5;resize:vertical;padding:2px;outline:none;color:#1d1a0c;background-image:repeating-linear-gradient(transparent 0 27.5px,rgba(0,0,0,.1) 27.5px 28.5px);background-attachment:local}
+#t::placeholder{color:rgba(29,26,12,.55)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:4px}
+#c{min-height:44px;border:0;border-radius:999px;padding:0 14px;background:rgba(255,255,255,.6);font-size:15px;color:#1d1a0c}
+.count{font-size:13px;color:rgba(29,26,12,.6)}
+#f .btn{margin-left:auto;background:#1d1a0c;color:#ffd84a}
+#f #msg{color:#1d1a0c}
 #msg{font-size:14px;min-height:1.2em;margin:0;color:var(--sub)}
 </style>
 <section class="compose wrap">
