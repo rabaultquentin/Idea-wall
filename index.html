@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f3d2a">
 <title>Crew idea wall</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#14523a,#0b2a1e);--board:light-dark(#1b6447,#103827);--ink:#16201a;--paper:#fff;--muted:light-dark(#cfe6d8,#9fc2ae);--acc:#ffd23f}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f1,#0d110f);--card:light-dark(#fff,#171c19);--ink:light-dark(#121614,#eef1ee);--sub:light-dark(#5d6660,#9aa59e);--line:light-dark(#e3e6e1,#262d29);--brand:#0f3d2a;--acc:#2fbf71;--acc-ink:#fff}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:#fff;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-button,select,textarea{font:inherit}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+button,select,textarea,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -21,85 +21,102 @@ button{cursor:pointer}
 </head>
 <body>
 
-
+<!-- Gate -->
 <style>
-#gate{position:fixed;inset:0;background:var(--bg);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
-#gate form{transform:rotate(-1deg);width:min(420px,100%)}
-#gate h2{margin:0;font:700 28px/1.1 Outfit,sans-serif}
-#gate input{min-height:48px;border:0;border-radius:4px;padding:0 12px;font-size:17px;background:rgba(255,255,255,.8);color:var(--ink);width:100%}
+#gate{position:fixed;inset:0;background:var(--brand);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+#gate form{background:var(--card);color:var(--ink);border-radius:20px;padding:28px;width:min(420px,100%);display:grid;gap:14px;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+#gate .logo{height:48px;justify-self:start}
+#gate h2{margin:0;font:700 28px/1.1 "Inter Tight",sans-serif}
+#gate label{color:var(--sub);font-size:15px}
+.field{min-height:50px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:17px;background:var(--bg);width:100%}
+.btn{min-height:48px;padding:0 22px;border:0;border-radius:12px;background:var(--acc);color:var(--acc-ink);font-weight:600;transition:transform .1s,filter .15s}
+.btn:hover{filter:brightness(1.05)}.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.45;cursor:default}
+#gmsg{margin:0;font-size:14px;color:var(--sub);min-height:1.2em}
 </style>
 <div id="gate"><form id="gf">
+  <img class="logo" src="logo.png" alt="" onerror="this.remove()">
   <h2>Crew idea wall</h2>
   <label for="code">Enter the team code from your manager</label>
-  <input id="code" autocomplete="off" autocapitalize="off" spellcheck="false">
-  <button class="post" type="submit" style="margin-left:0">Open the wall</button>
-  <p id="gmsg" role="status" style="margin:0;font-size:14px"></p>
+  <input id="code" class="field" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <button class="btn" type="submit">Open the wall</button>
+  <p id="gmsg" role="status"></p>
 </form></div>
 
+<!-- Hero -->
 <style>
-header{padding-top:28px;padding-bottom:18px;max-width:1240px;margin:auto}
-h1{font:700 clamp(32px,6vw,48px)/1.05 Outfit,sans-serif;margin:0 0 8px}
-header p{margin:0;color:var(--muted);max-width:62ch}
-.lock{display:inline-flex;gap:8px;align-items:center;margin-top:12px;background:rgba(0,0,0,.22);padding:6px 12px;border-radius:999px;font-size:14px}
+.hero{background:var(--brand);color:#fff;padding-top:20px;padding-bottom:96px}
+.top{display:flex;align-items:center;gap:14px;min-height:56px}
+.top img{height:52px;max-width:220px;object-fit:contain}
+.anon{margin-left:auto;display:inline-flex;gap:8px;align-items:center;font-size:13px;background:rgba(255,255,255,.1);padding:7px 12px;border-radius:999px;white-space:nowrap}
+.hero h1{font:700 clamp(32px,6vw,52px)/1.05 "Inter Tight",sans-serif;margin:36px 0 10px;letter-spacing:-.02em}
+.hero p{margin:0;color:rgba(255,255,255,.75);max-width:56ch;font-size:17px}
 </style>
-<header class="band">
-  <h1>Got an idea? Pin it up.</h1>
-  <p>Better routes, safer gear, smarter ways to work — share it here. No names are saved with your idea.</p>
-  <div class="lock"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><rect x="1" y="7" width="12" height="8" rx="2" fill="#ffd23f"/><path d="M4 7V5a3 3 0 0 1 6 0v2" stroke="#ffd23f" stroke-width="2" fill="none"/></svg>Anonymous: your name is never stored</div>
-</header>
+<header class="hero"><div class="wrap">
+  <div class="top">
+    <img src="logo.png" alt="Company logo" onerror="this.remove()">
+    <span class="anon"><svg width="12" height="14" viewBox="0 0 14 16" aria-hidden="true"><rect x="1" y="7" width="12" height="8" rx="2" fill="#2fbf71"/><path d="M4 7V5a3 3 0 0 1 6 0v2" stroke="#2fbf71" stroke-width="2" fill="none"/></svg>Anonymous</span>
+  </div>
+  <h1>Got an idea? Share it.</h1>
+  <p>Better routes, safer gear, smarter ways to work. Your name is never saved with your idea.</p>
+</div></header>
 
+<!-- Composer -->
 <style>
-.compose{max-width:1240px;margin:0 auto 22px}
-form{background:var(--acc);color:var(--ink);border-radius:6px;padding:16px;box-shadow:0 10px 24px rgba(0,0,0,.25);display:grid;gap:12px;max-width:640px;transform:rotate(-.6deg)}
-form label{font-weight:600;font-size:14px}
-textarea{width:100%;min-height:96px;border:0;border-radius:4px;padding:12px;font-size:17px;background:rgba(255,255,255,.7);color:var(--ink);resize:vertical}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-select{min-height:44px;border-radius:4px;border:1px solid rgba(0,0,0,.25);padding:0 10px;background:#fff;color:var(--ink);font-size:16px}
-.post{min-height:44px;padding:0 22px;border:0;border-radius:4px;background:var(--ink);color:#fff;font-weight:600;margin-left:auto}
-.post:disabled{opacity:.5;cursor:default}
-.count{font-size:13px;opacity:.7}
-#msg{font-size:14px;min-height:1.2em;margin:0}
+.compose{margin-top:-64px}
+#f{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 20px 40px rgba(15,61,42,.12);display:grid;gap:12px}
+#t{width:100%;min-height:96px;border:0;background:transparent;font-size:18px;resize:vertical;padding:4px 2px;outline:none}
+#t::placeholder{color:var(--sub)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+#c{min-height:44px;border:1px solid var(--line);border-radius:999px;padding:0 14px;background:var(--bg);font-size:15px}
+.count{font-size:13px;color:var(--sub)}
+#f .btn{margin-left:auto}
+#msg{font-size:14px;min-height:1.2em;margin:0;color:var(--sub)}
 </style>
-<section class="compose band">
+<section class="compose wrap">
   <form id="f">
-    <label for="t">Your idea</label>
-    <textarea id="t" maxlength="500" placeholder="e.g. Keep a spare set of shear blades in every truck"></textarea>
+    <label for="t" class="sr" style="position:absolute;left:-9999px">Your idea</label>
+    <textarea id="t" maxlength="500" placeholder="What would make our work better?"></textarea>
     <div class="row">
       <select id="c" aria-label="Category"></select>
       <span class="count" id="n">0/500</span>
-      <button class="post" id="p" type="submit" disabled>Post anonymously</button>
+      <button class="btn" id="p" type="submit" disabled>Post anonymously</button>
     </div>
     <p id="msg" role="status"></p>
   </form>
 </section>
 
+<!-- Wall -->
 <style>
-.wall{background:var(--board);padding-top:22px;padding-bottom:48px;min-height:50vh}
-.bar{max-width:1240px;margin:0 auto 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:15px}
-.chip[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.wall{padding-top:28px;padding-bottom:56px}
+.bar{display:flex;gap:8px;align-items:center;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:none}
+.chip{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .sort{margin-left:auto}
-.grid{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px}
-.note{position:relative;color:var(--ink);padding:22px 16px 12px;border-radius:3px;box-shadow:0 8px 18px rgba(0,0,0,.28);display:flex;flex-direction:column;gap:10px;min-height:170px}
-.note::before{content:"";position:absolute;top:-7px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a7a,#c62f22);box-shadow:0 2px 3px rgba(0,0,0,.4)}
-.note p{margin:0;font:600 22px/1.25 Caveat,cursive;white-space:pre-wrap;overflow-wrap:anywhere;flex:1}
-.meta{display:flex;align-items:center;gap:8px;font-size:13px}
-.tag{background:rgba(0,0,0,.08);padding:2px 8px;border-radius:999px}
-.when{opacity:.65}
-.like{margin-left:auto;min-height:40px;min-width:56px;border:1px solid rgba(0,0,0,.2);border-radius:999px;background:rgba(255,255,255,.55);color:var(--ink);font-weight:600}
-.like[aria-pressed=true]{background:var(--ink);color:#fff}
-.del{position:absolute;top:6px;right:6px;border:0;background:transparent;color:var(--ink);opacity:.45;font-size:18px;width:32px;height:32px}
-.del:hover{opacity:1}
-.empty{grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--muted)}
-.empty b{display:block;font:700 26px Outfit,sans-serif;color:#fff;margin-bottom:6px}
-.manage{max-width:1240px;margin:28px auto 0;font-size:13px;color:var(--muted)}
-.manage button{background:none;border:0;color:var(--muted);text-decoration:underline;padding:8px 0}
+.grid{columns:300px;column-gap:16px}
+.note{break-inside:avoid;margin:0 0 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;position:relative;animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.note p{margin:0;font-size:17px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.meta{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sub)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink)}
+.tag i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.like{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:transparent;font-weight:600;font-size:14px}
+.like svg{width:16px;height:16px}
+.like[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.del{position:absolute;top:8px;right:8px;border:0;background:var(--bg);border-radius:50%;width:32px;height:32px;color:var(--sub);font-size:18px}
+.del:hover{color:#d33}
+.empty{text-align:center;padding:56px 16px;color:var(--sub);column-span:all}
+.empty b{display:block;font:700 24px "Inter Tight",sans-serif;color:var(--ink);margin-bottom:6px}
+.manage{margin-top:32px;font-size:13px}
+.manage button{background:none;border:0;color:var(--sub);text-decoration:underline;padding:8px 0}
+footer{border-top:1px solid var(--line);color:var(--sub);font-size:13px;padding-block:20px}
 </style>
-<main class="wall band">
+<main class="wall wrap">
   <div class="bar" id="bar"></div>
-  <div class="grid" id="g"><div class="empty" id="load">Loading ideas…</div></div>
+  <div class="grid" id="g"><div class="empty">Loading ideas…</div></div>
   <div class="manage"><button id="m" type="button">Manager</button></div>
 </main>
+<footer><div class="wrap">Ideas are saved without names or emails.</div></footer>
 
 <script src="app.js"></script>
 </body>

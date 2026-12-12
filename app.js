@@ -2,7 +2,7 @@
 const URL = "https://ksfbabumbidclpzmyywg.supabase.co";
 const KEY = "sb_publishable_P28iOStdwl634VrQUFO64Q_IjQ8_i-T";
 
-const CATS = [["Safety","#ffd23f"],["Equipment","#ffb3a7"],["Routes & sites","#a8e6cf"],["Team & morale","#bcd7ff"],["Clients","#f9d0ff"],["Other","#fff3b0"]];
+const CATS = [["Safety","#f5b301"],["Equipment","#ff6b4a"],["Routes & sites","#2fbf71"],["Team & morale","#4a8cff"],["Clients","#b45cff"],["Other","#9aa59e"]];
 const color = c => (CATS.find(x => x[0] === c) || CATS[5])[1];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -80,11 +80,12 @@ function draw() {
   const list = ideas.filter(i => filter === "All" || i.cat === filter);
   list.sort(sort === "new" ? (a, b) => b.created - a.created : (a, b) => b.likes - a.likes || b.created - a.created);
   if (!list.length) { $("g").innerHTML = `<div class="empty"><b>The wall is empty</b>Be the first to pin an idea.</div>`; return; }
-  $("g").innerHTML = list.map((i, k) => `<article class="note" style="background:${color(i.cat)};transform:rotate(${[-1.2,.8,-.4,1.1,-.9,.5][k % 6]}deg)">
+  const heart = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.5l-2.3 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.8a2 2 0 0 0 1.8-1.1L12 2a3.1 3.1 0 0 1 3 3.9z"/></svg>`;
+  $("g").innerHTML = list.map(i => `<article class="note">
     ${admin ? `<button class="del" data-d="${esc(i.id)}" aria-label="Delete idea">×</button>` : ""}
     <p>${esc(i.text)}</p>
-    <div class="meta"><span class="tag">${esc(i.cat)}</span><span class="when">${esc(ago(i.created))}</span>
-    <button class="like" data-l="${esc(i.id)}" aria-pressed="${!!liked[i.id]}" aria-label="Plus one">+${i.likes}</button></div></article>`).join("");
+    <div class="meta"><span class="tag"><i style="background:${color(i.cat)}"></i>${esc(i.cat)}</span><span>${esc(ago(i.created))}</span>
+    <button class="like" data-l="${esc(i.id)}" aria-pressed="${!!liked[i.id]}" aria-label="Plus one">${heart}${i.likes}</button></div></article>`).join("");
 }
 async function load() {
   if (!code || busy) return; busy = true;
@@ -126,8 +127,8 @@ mLabel();
 mBtn.addEventListener("click", () => {
   if (admin) { admin = ""; store.del("adminCode"); mLabel(); draw(); return; }
   const box = document.createElement("form");
-  box.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;max-width:420px;transform:none;padding:10px";
-  box.innerHTML = `<input id="ac" type="password" placeholder="Manager code" style="flex:1;min-height:44px;border:0;border-radius:4px;padding:0 10px;font-size:16px"><button class="post" style="margin:0">OK</button>`;
+  box.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;max-width:420px";
+  box.innerHTML = `<input id="ac" class="field" type="password" placeholder="Manager code" style="flex:1;min-height:44px"><button class="btn">OK</button>`;
   mBtn.after(box); mBtn.style.display = "none"; box.querySelector("input").focus();
   box.addEventListener("submit", ev => {
     ev.preventDefault(); const v = box.querySelector("input").value.trim();
