@@ -63,8 +63,6 @@ button{cursor:pointer}
     <label for="t" class="sr" style="position:absolute;left:-9999px">Your idea</label>
     <textarea id="t" maxlength="500" placeholder="What would make our work better?"></textarea>
     <div class="row">
-      <select id="c" aria-label="Category"></select>
-      <span class="count" id="n">0/500</span>
       <button class="btn" id="p" type="submit" disabled>Post anonymously</button>
     </div>
     <p id="msg" role="status"></p>
@@ -78,6 +76,7 @@ button{cursor:pointer}
 .chip{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:500}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .sort{margin-left:auto}
+.total{font-weight:600;color:var(--sub);font-size:14px}
 .grid{columns:300px;column-gap:16px}
 .note{break-inside:avoid;margin:0 0 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;position:relative;animation:in .25s ease-out}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}

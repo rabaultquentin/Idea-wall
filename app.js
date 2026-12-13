@@ -31,15 +31,14 @@ async function rpc(fn, args) {
 function badCode() { $("g").innerHTML = `<div class="empty"><b>The wall is closed</b>Ask your manager to check the site settings.</div>`; }
 
 // ---------- compose ----------
-$("c").innerHTML = CATS.map(c => `<option>${esc(c[0])}</option>`).join("");
 const t = $("t"), p = $("p"), msg = $("msg");
-t.addEventListener("input", () => { $("n").textContent = t.value.length + "/500"; p.disabled = !t.value.trim(); });
+t.addEventListener("input", () => { p.disabled = !t.value.trim(); });
 $("f").addEventListener("submit", async e => {
   e.preventDefault(); const text = t.value.trim(); if (!text) return;
   p.disabled = true; msg.textContent = "Posting…";
   try {
-    await rpc("post_idea", { c: code, t: text, k: $("c").value });
-    t.value = ""; $("n").textContent = "0/500"; msg.textContent = "Pinned! Thanks for the idea.";
+    await rpc("post_idea", { c: code, t: text, k: "Other" });
+    t.value = ""; msg.textContent = "Pinned! Thanks for the idea.";
     load();
   } catch (err) {
     if (err.bad) badCode();
@@ -60,22 +59,18 @@ function setIdeas(list) {
   draw();
 }
 function drawBar() {
-  const counts = {}; ideas.forEach(i => counts[i.cat] = (counts[i.cat] || 0) + 1);
-  const chips = ["All", ...CATS.map(c => c[0])].filter(c => c === "All" || counts[c]);
-  if (filter !== "All" && !counts[filter]) filter = "All";
-  $("bar").innerHTML = chips.map(c => `<button class="chip" type="button" data-f="${esc(c)}" aria-pressed="${c === filter}">${esc(c)} (${c === "All" ? ideas.length : counts[c]})</button>`).join("")
-    + `<button class="chip sort" type="button" id="s">${sort === "new" ? "Newest first" : "Most liked first"}</button>`;
+  $("bar").innerHTML = ideas.length ? `<span class="total">${ideas.length} idea${ideas.length > 1 ? "s" : ""}</span><button class="chip sort" type="button" id="s">${sort === "new" ? "Newest first" : "Most liked first"}</button>` : "";
 }
 function draw() {
   drawBar();
-  const list = ideas.filter(i => filter === "All" || i.cat === filter);
+  const list = ideas.slice();
   list.sort(sort === "new" ? (a, b) => b.created - a.created : (a, b) => b.likes - a.likes || b.created - a.created);
   if (!list.length) { $("g").innerHTML = `<div class="empty"><b>The wall is empty</b>Be the first to pin an idea.</div>`; return; }
   const heart = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.5l-2.3 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.8a2 2 0 0 0 1.8-1.1L12 2a3.1 3.1 0 0 1 3 3.9z"/></svg>`;
   $("g").innerHTML = list.map(i => `<article class="note">
     ${admin ? `<button class="del" data-d="${esc(i.id)}" aria-label="Delete idea">×</button>` : ""}
     <p>${esc(i.text)}</p>
-    <div class="meta"><span class="tag"><i style="background:${color(i.cat)}"></i>${esc(i.cat)}</span><span>${esc(ago(i.created))}</span>
+    <div class="meta"><span>${esc(ago(i.created))}</span>
     <button class="like" data-l="${esc(i.id)}" aria-pressed="${!!liked[i.id]}" aria-label="Plus one">${heart}${i.likes}</button></div></article>`).join("");
 }
 async function load() {
@@ -90,7 +85,7 @@ async function load() {
 
 $("bar").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.id === "s") sort = sort === "new" ? "top" : "new"; else filter = b.dataset.f;
+  if (b.id === "s") sort = sort === "new" ? "top" : "new";
   draw();
 });
 
