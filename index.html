@@ -29,19 +29,18 @@ button{cursor:pointer}
 </style>
 <!-- Hero -->
 <style>
-.hero{background:var(--brand);color:#0b2545;padding-top:20px;padding-bottom:96px}
-.top{display:flex;align-items:center;gap:14px;min-height:56px}
-.top img{height:64px;width:64px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(11,37,69,.2))}
-.anon{margin-left:auto;display:inline-flex;gap:8px;align-items:center;font-size:13px;background:rgba(255,255,255,.1);padding:7px 12px;border-radius:999px;white-space:nowrap}
-.hero h1{font:700 clamp(32px,6vw,52px)/1.05 "Inter Tight",sans-serif;margin:22px 0 10px;letter-spacing:-.02em}
-.hero p{margin:0;color:rgba(11,37,69,.75);max-width:56ch;font-size:17px}
+.hero{background:var(--brand);color:#0b2545;padding-top:28px;padding-bottom:100px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.hero h1{font:700 clamp(44px,11vw,72px)/1 "Inter Tight",sans-serif;margin:0 0 10px;letter-spacing:-.025em}
+.hero p{margin:0;color:rgba(11,37,69,.75);font-size:clamp(18px,4.5vw,22px)}
+.logo{flex:none;width:clamp(96px,26vw,124px);height:auto;filter:drop-shadow(0 6px 14px rgba(11,37,69,.22))}
 </style>
-<header class="hero"><div class="wrap">
-  <div class="top">
-    <img src="logo.png" alt="Company logo" onerror="this.remove()">
+<header class="hero"><div class="wrap head">
+  <div class="ttl">
+    <h1>Idea Wall</h1>
+    <p>Got an idea? Share it.</p>
   </div>
-  <h1>Idea Wall</h1>
-  <p>Got an idea? Share it.</p>
+  <img class="logo" src="logo.png" alt="Company logo" onerror="this.remove()">
 </div></header>
 
 <!-- Composer -->
