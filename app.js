@@ -2,7 +2,7 @@
 const URL = "https://ksfbabumbidclpzmyywg.supabase.co";
 const KEY = "sb_publishable_P28iOStdwl634VrQUFO64Q_IjQ8_i-T";
 
-const CATS = [["Safety","#f5b301"],["Equipment","#ff6b4a"],["Routes & sites","#2fbf71"],["Team & morale","#4a8cff"],["Clients","#b45cff"],["Other","#9aa59e"]];
+const CATS = [["Safety","#f5b301"],["Equipment","#ff6b4a"],["Routes & sites","#14b8c4"],["Team & morale","#4a8cff"],["Clients","#b45cff"],["Other","#9aa59e"]];
 const color = c => (CATS.find(x => x[0] === c) || CATS[5])[1];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
