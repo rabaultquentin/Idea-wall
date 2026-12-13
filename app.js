@@ -67,7 +67,9 @@ function draw() {
   list.sort(sort === "new" ? (a, b) => b.created - a.created : (a, b) => b.likes - a.likes || b.created - a.created);
   if (!list.length) { $("g").innerHTML = `<div class="empty"><b>The wall is empty</b>Be the first to pin an idea.</div>`; return; }
   const heart = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.5l-2.3 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.8a2 2 0 0 0 1.8-1.1L12 2a3.1 3.1 0 0 1 3 3.9z"/></svg>`;
-  $("g").innerHTML = list.map(i => `<article class="note">
+  const PAPER = ["#ffe066","#ffc8dd","#bde0fe","#caffbf","#ffd6a5","#e4c1f9"];
+  const h = id => { let x = 0; for (const ch of String(id)) x = (x * 31 + ch.charCodeAt(0)) >>> 0; return x; };
+  $("g").innerHTML = list.map(i => `<article class="note" style="background:${PAPER[h(i.id) % PAPER.length]};transform:rotate(${((h(i.id) >> 4) % 5 - 2) * 0.6}deg)">
     ${admin ? `<button class="del" data-d="${esc(i.id)}" aria-label="Delete idea">×</button>` : ""}
     <p>${esc(i.text)}</p>
     <div class="meta"><span>${esc(ago(i.created))}</span>
