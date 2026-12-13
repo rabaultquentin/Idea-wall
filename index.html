@@ -54,7 +54,8 @@ button{cursor:pointer}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:4px}
 #c{min-height:44px;border:0;border-radius:999px;padding:0 14px;background:rgba(255,255,255,.6);font-size:15px;color:#1d1a0c}
 .count{font-size:13px;color:rgba(29,26,12,.6)}
-#f .btn{margin-left:auto;background:#1d1a0c;color:#ffd84a}
+#f .btn{margin-left:auto;background:#1d1a0c;color:#ffd84a;box-shadow:0 4px 10px rgba(0,0,0,.25);transition:background .2s,color .2s,box-shadow .2s}
+#f .btn:disabled{opacity:1;background:rgba(29,26,12,.12);color:rgba(29,26,12,.4);box-shadow:none}
 #f #msg{color:#1d1a0c}
 #msg{font-size:14px;min-height:1.2em;margin:0;color:var(--sub)}
 </style>
