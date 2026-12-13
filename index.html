@@ -91,16 +91,18 @@ button{cursor:pointer}
 .del:hover{color:#d33}
 .empty{text-align:center;padding:56px 16px;color:var(--sub);column-span:all}
 .empty b{display:block;font:700 24px "Inter Tight",sans-serif;color:var(--ink);margin-bottom:6px}
-.manage{margin-top:32px;font-size:13px}
-.manage button{background:none;border:0;color:var(--sub);text-decoration:underline;padding:8px 0}
-footer{border-top:1px solid var(--line);color:var(--sub);font-size:13px;padding-block:20px}
+.manage{margin-top:14px}
+#m{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:14px;font-weight:600}
+#m:hover{border-color:var(--sub)}
+footer{border-top:1px solid var(--line);color:var(--sub);font-size:13px;padding-block:20px 32px}
 </style>
 <main class="wall wrap">
   <div class="bar" id="bar"></div>
   <div class="grid" id="g"><div class="empty">Loading ideas…</div></div>
-  <div class="manage"><button id="m" type="button">Manager</button></div>
 </main>
-<footer><div class="wrap">Ideas are saved without names or emails.</div></footer>
+<footer><div class="wrap">Ideas are saved without names or emails.
+  <div class="manage"><button id="m" type="button">Manager</button></div>
+</div></footer>
 
 <script src="app.js"></script>
 </body>
