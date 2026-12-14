@@ -55,7 +55,12 @@ function ago(ts) {
   const d = Math.floor(s / 86400); return d < 30 ? d + " d ago" : new Date(ts).toLocaleDateString();
 }
 function setIdeas(list) {
-  ideas = (list || []).map(i => ({ id: i.id, text: i.text, cat: i.cat, likes: i.likes || 0, created: Date.parse(i.created_at) || 0, reply: i.reply || "" }));
+  const rows = (list || []).map(i => ({ id: i.id, text: i.text, cat: i.cat || "", likes: i.likes || 0, created: Date.parse(i.created_at) || 0 }));
+  const reps = {};
+  rows.filter(r => r.cat.startsWith("reply:")).sort((a, b) => a.created - b.created).forEach(r => {
+    const pid = r.cat.slice(6); (reps[pid] = reps[pid] || { ids: [], text: "" }); reps[pid].ids.push(r.id); reps[pid].text = r.text;
+  });
+  ideas = rows.filter(r => !r.cat.startsWith("reply:")).map(i => ({ ...i, reply: reps[i.id] ? reps[i.id].text : "", replyIds: reps[i.id] ? reps[i.id].ids : [] }));
   if (!editing) draw();
 }
 function drawBar() {
@@ -108,7 +113,12 @@ $("g").addEventListener("click", async e => {
   }
   if (d) {
     if (d.dataset.sure !== "1") { d.dataset.sure = "1"; d.textContent = "?"; d.setAttribute("aria-label", "Tap again to delete"); setTimeout(() => { d.dataset.sure = ""; d.textContent = "×"; }, 3000); return; }
-    try { await rpc("delete_idea", { a: admin, i: d.dataset.d }); load(); }
+    try {
+      const i = ideas.find(x => x.id === d.dataset.d);
+      await rpc("delete_idea", { a: admin, i: d.dataset.d });
+      for (const rid of (i ? i.replyIds : [])) await rpc("delete_idea", { a: admin, i: rid });
+      load();
+    }
     catch (err) { msg.textContent = err.bad ? "Wrong manager code." : "Couldn't delete. Try again."; if (err.bad) { admin = ""; store.del("adminCode"); draw(); } }
   }
 });
@@ -118,8 +128,12 @@ $("g").addEventListener("submit", async e => {
   const id = f.dataset.r, r = f.querySelector("textarea").value.trim(), btn = f.querySelector(".rsave");
   btn.disabled = true; btn.textContent = "Saving…";
   try {
-    await rpc("reply_idea", { a: admin, i: id, r });
-    const i = ideas.find(x => x.id === id); if (i) i.reply = r;
+    const i = ideas.find(x => x.id === id);
+    // check the manager code (a delete of a non-existent row fails only on a wrong code)
+    await rpc("delete_idea", { a: admin, i: "00000000-0000-0000-0000-000000000000" });
+    for (const rid of (i ? i.replyIds : [])) await rpc("delete_idea", { a: admin, i: rid });
+    if (r) await rpc("post_idea", { c: code, t: r, k: "reply:" + id });
+    if (i) { i.reply = r; i.replyIds = []; }
     editing = null; draw(); load();
   } catch (err) {
     btn.disabled = false; btn.textContent = "Save reply";
