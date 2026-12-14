@@ -15,7 +15,7 @@ const store = {
 const code = "LBN-Central";
 let admin = store.get("adminCode", "");
 let liked = store.get("liked", {});
-let ideas = [], filter = "All", sort = "new", busy = false;
+let ideas = [], filter = "All", sort = "new", busy = false, editing = null;
 
 async function rpc(fn, args) {
   const r = await fetch(`${URL}/rest/v1/rpc/${fn}`, {
@@ -55,8 +55,8 @@ function ago(ts) {
   const d = Math.floor(s / 86400); return d < 30 ? d + " d ago" : new Date(ts).toLocaleDateString();
 }
 function setIdeas(list) {
-  ideas = (list || []).map(i => ({ id: i.id, text: i.text, cat: i.cat, likes: i.likes || 0, created: Date.parse(i.created_at) || 0 }));
-  draw();
+  ideas = (list || []).map(i => ({ id: i.id, text: i.text, cat: i.cat, likes: i.likes || 0, created: Date.parse(i.created_at) || 0, reply: i.reply || "" }));
+  if (!editing) draw();
 }
 function drawBar() {
   $("bar").innerHTML = ideas.length ? `<span class="total">${ideas.length} idea${ideas.length > 1 ? "s" : ""}</span><button class="chip sort" type="button" id="s">${sort === "new" ? "Newest first" : "Most liked first"}</button>` : "";
@@ -72,6 +72,9 @@ function draw() {
   $("g").innerHTML = list.map(i => `<article class="note" style="background:${PAPER[h(i.id) % PAPER.length]};transform:rotate(${((h(i.id) >> 4) % 5 - 2) * 0.6}deg)">
     ${admin ? `<button class="del" data-d="${esc(i.id)}" aria-label="Delete idea">×</button>` : ""}
     <p>${esc(i.text)}</p>
+    ${editing === i.id ? `<form class="rform" data-r="${esc(i.id)}"><textarea maxlength="500" placeholder="Write a reply…">${esc(i.reply)}</textarea><div class="ractions"><button type="button" class="rcancel">Cancel</button><button type="submit" class="rsave">Save reply</button></div></form>`
+      : i.reply ? `<div class="reply"><b>Manager reply</b>${esc(i.reply)}</div>` : ""}
+    ${admin && editing !== i.id ? `<button class="redit" data-e="${esc(i.id)}" type="button">${i.reply ? "Edit reply" : "Reply"}</button>` : ""}
     <div class="meta"><span>${esc(ago(i.created))}</span>
     <button class="like" data-l="${esc(i.id)}" aria-pressed="${!!liked[i.id]}" aria-label="Plus one">${heart}${i.likes}</button></div></article>`).join("");
 }
@@ -92,7 +95,9 @@ $("bar").addEventListener("click", e => {
 });
 
 $("g").addEventListener("click", async e => {
-  const l = e.target.closest("[data-l]"), d = e.target.closest("[data-d]");
+  const l = e.target.closest("[data-l]"), d = e.target.closest("[data-d]"), ed = e.target.closest("[data-e]");
+  if (ed) { editing = ed.dataset.e; draw(); const ta = document.querySelector(".rform textarea"); if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } return; }
+  if (e.target.closest(".rcancel")) { editing = null; draw(); return; }
   if (l) {
     const id = l.dataset.l, i = ideas.find(x => x.id === id); if (!i) return;
     const on = !liked[id];
@@ -108,12 +113,27 @@ $("g").addEventListener("click", async e => {
   }
 });
 
+$("g").addEventListener("submit", async e => {
+  const f = e.target.closest(".rform"); if (!f) return; e.preventDefault();
+  const id = f.dataset.r, r = f.querySelector("textarea").value.trim(), btn = f.querySelector(".rsave");
+  btn.disabled = true; btn.textContent = "Saving…";
+  try {
+    await rpc("reply_idea", { a: admin, i: id, r });
+    const i = ideas.find(x => x.id === id); if (i) i.reply = r;
+    editing = null; draw(); load();
+  } catch (err) {
+    btn.disabled = false; btn.textContent = "Save reply";
+    msg.textContent = err.bad ? "Wrong manager code." : "Couldn't save the reply. Try again.";
+    if (err.bad) { admin = ""; editing = null; store.del("adminCode"); mLabel(); draw(); }
+  }
+});
+
 // ---------- manager ----------
 const mBtn = $("m");
 const mLabel = () => { mBtn.textContent = admin ? "Manager mode on — tap to turn off" : "Manager"; };
 mLabel();
 mBtn.addEventListener("click", () => {
-  if (admin) { admin = ""; store.del("adminCode"); mLabel(); draw(); return; }
+  if (admin) { admin = ""; editing = null; store.del("adminCode"); mLabel(); draw(); return; }
   const box = document.createElement("form");
   box.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;max-width:420px";
   box.innerHTML = `<input id="ac" class="field" type="password" placeholder="Manager code" style="flex:1;min-height:44px"><button class="btn">OK</button>`;
